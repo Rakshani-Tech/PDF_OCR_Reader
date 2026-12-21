@@ -1,0 +1,75 @@
+
+Page 1
+JavaScript Array Methods — Practical Quiz
+Student Management System
+Student List Search by name...
+ID Name Department Age Mark Status Actions
+1 Rajan Computer Science 21 85 Active
+2 Priya Information Technology 20 90 Active ES
+3 Kumar Computer Science 22 65 Active
+4 Divya Electronics 21 75 Inactive
+5 Arun Information Technology 20 95 Active
+Total Students: 5
+Project: Student Management System
+Stage 1 — Student Management
+Business Requirement:
+The Student Management module should support the following operations:
+1. Display all students.
+2. Filter active students.
+3. Search students.
+4. View individual student details.
+5. Add new students.
+6. Edit existing students.
+7. Delete students.
+Common API Response
+
+Page 2
+Use this data for all seven questions.
+None
+const students = [
+{ id: 1, name: "Rajan", department: "Computer Science", age:
+21, mark: 85, status: "active" },
+{ id: 2, name: "Priya", department: "Information Technology",
+age: 20, mark: 98, status: "active" },
+{ id: 3, name: "Kumar", department: "Computer Science", age:
+22, mark: 65, status: "active" },
+{ id: 4, name: "Divya", department: "Electronics", age: 21,
+mark: 75, status: "inactive" },
+{ id: 5, name: "Arun", department: "Information Technology",
+age: 20, mark: 95, status: "active" }
+1;
+Q1. Student Listing
+Business Requirement: Extract only the student name and mark from the API response and
+display them on the frontend.
+Q2. Active Student Listing
+Business Requirement: Inactive students should not be displayed in the student portal.
+Display only active students.
+Q3. Student Search
+Business Requirement: When a user enters "ar" in the search box, display only matching
+student names. The search should be case-insensitive.
+Q4. Student Details
+Business Requirement: When the admin clicks a student with ID 3, retrieve the complete
+details of that student.
+Q5. Add New Student
+Business Requirement: When the admin registers a new student, insert the student into the
+existing student list without modifying the original API array.
+
+Page 3
+New Student:
+None
+{
+id: 6,
+name: "Suresh",
+department: "Computer Science",
+age: 21,
+mark: 88,
+status: "active"
+}
+Q6. Edit Existing Student
+Business Requirement: When the admin edits a student with ID 3, update the mark from 65 to
+80 and the age from 22 to 23.
+The original API array should not be modified.
+Q7. Delete Student
+Business Requirement: When the admin deletes a student with ID 2, remove that student from
+the student list. The original API array should not be modified.
+Display only the remaining student IDs.

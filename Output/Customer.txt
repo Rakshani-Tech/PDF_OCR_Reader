@@ -1,0 +1,11 @@
+
+Page 1
+Customer Details
+
+Customer Name: Arun Kumar
+Customer Number: 9876543210
+Vehicle Type: Car
+
+Vehicle Number: TN49AB1234
+Vehicle Brand: Maruti Suzuki
+Vehicle Model: Swift VXI
