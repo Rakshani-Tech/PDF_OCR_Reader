@@ -174,4 +174,79 @@ public class Main {
             return null;
         }
     }
+    public static PolicyDetails processPDF(File pdfFile) throws Exception {
+
+        Tesseract tesseract = new Tesseract();
+
+        tesseract.setDatapath(
+                "C:\\Program Files\\Tesseract-OCR\\tessdata"
+        );
+
+        tesseract.setLanguage("eng");
+
+        StringBuilder allText = new StringBuilder();
+
+        try (PDDocument document = PDDocument.load(pdfFile)) {
+
+            // Step 1: Read normal PDF text
+            PDFTextStripper stripper = new PDFTextStripper();
+
+            String pdfText = stripper.getText(document);
+
+            allText.append(pdfText);
+
+            // Step 2: OCR Setup
+            PDFRenderer renderer = new PDFRenderer(document);
+
+            // Step 3: Read all PDF pages using OCR
+            for (int page = 0; page < document.getNumberOfPages(); page++) {
+
+                BufferedImage image =
+                        renderer.renderImageWithDPI(page, 400);
+
+                String pageText = tesseract.doOCR(image);
+
+                allText.append("\n").append(pageText);
+            }
+        }
+
+        // Step 4: Combine extracted text
+        String text = allText.toString();
+
+        // Step 5: Identify Insurance Company
+        PolicyDetails policy = null;
+
+        if (text.contains("Generali")) {
+
+            policy = Generali.extractDetails(text);
+
+        } else if (text.contains("Liberty")) {
+
+            policy = Liberty.extractDetails(text);
+
+        } else if (text.contains("New India")) {
+
+            policy = NewIndia.extractDetails(text);
+
+        } else if (text.contains("IFFCO-TOKIO")) {
+
+            policy = IFFCOTokio.extractDetails(text);
+
+        } else if (text.contains("HDFC ERGO")) {
+
+            policy = HDFCERGO.extractDetails(text);
+
+        } else if (text.contains("ICICI Lombard")) {
+
+            policy = ICICILombard.extractDetails(text);
+        }
+
+        // Step 6: Return extracted details
+        if (policy == null) {
+            throw new Exception("Insurance company not identified");
+        }
+
+        return policy;
+    }
+
 }
